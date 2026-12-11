@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Case Study 64 — Neelgiri HR Shared Services Centre Security Report</title>
+  <style>
+    @page {
+      size: A4 portrait;
+      margin: 14mm 13mm 14mm 13mm;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      color: #0f172a;
+      background: #ffffff;
+      font-size: 9.8pt;
+      line-height: 1.52;
+      margin: 0;
+      padding: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    h1, h2, h3, h4 {
+      color: #0f172a;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      page-break-after: avoid;
+      margin-top: 0;
+    }
+
+    h2 {
+      font-size: 14pt;
+      border-bottom: 2px solid #1e3a8a;
+      padding-bottom: 5px;
+      margin-top: 20px;
+      margin-bottom: 10px;
+      color: #1e3a8a;
+    }
+
+    h3 {
+      font-size: 11pt;
+      margin-top: 14px;
+      margin-bottom: 6px;
+      color: #0f172a;
+    }
+
+    p {
+      margin: 0 0 8px 0;
+      color: #334155;
+    }
+
+    ul, ol {
+      margin: 4px 0 10px 0;
+      padding-left: 18px;
+      color: #334155;
+    }
+
+    li {
+      margin-bottom: 4px;
+    }
+
+    code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 8.6pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+
+    /* Cover Header Block */
+    .cover-block {
+      border: 1px solid #cbd5e1;
+      border-top: 5px solid #1e3a8a;
+      background: #f8fafc;
+      border-radius: 6px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+    }
+
+    .cover-kicker {
+      font-size: 8.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #2563eb;
+      margin-bottom: 6px;
+    }
+
+    .cover-title {
+      font-size: 19pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .cover-subtitle {
+      font-size: 10.5pt;
+      color: #475569;
+      margin-bottom: 14px;
+    }
+
+    .meta-grid {
+      display: table;
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1px solid #e2e8f0;
+      padding-top: 10px;
+    }
+
+    .meta-row {
+      display: table-row;
+    }
+
+    .meta-cell {
+      display: table-cell;
+      width: 25%;
+      padding: 6px 8px 0 0;
+      font-size: 8.5pt;
+    }
+
+    .meta-label {
+      display: block;
+      text-transform: uppercase;
+      font-size: 7.5pt;
+      font-weight: 700;
+      color: #64748b;
+      letter-spacing: 0.05em;
+    }
+
+    .meta-value {
+      font-weight: 600;
+      color: #0f172a;
+    }
+
+    /* KPI Summary Strip */
+    .kpi-strip {
+      display: table;
+      width: 100%;
+      table-layout: fixed;
+      border-spacing: 8px 0;
+      margin: 0 -8px 14px -8px;
+    }
+
+    .kpi-box {
+      display: table-cell;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 10px 12px;
+      background: #ffffff;
+      vertical-align: top;
+    }
+
+    .kpi-label {
+      font-size: 7.5pt;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #64748b;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-val {
+      font-size: 15pt;
+      font-weight: 800;
+      color: #0f172a;
+      margin: 2px 0;
+    }
+
+    .kpi-sub {
+      font-size: 8pt;
+      color: #64748b;
+    }
+
+    /* Tables */
+    table.styled {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 10px 0 14px 0;
+      font-size: 8.7pt;
+      page-break-inside: auto;
+    }
+
+    table.styled thead {
+      display: table-header-group;
+    }
+
+    table.styled tr {
+      page-break-inside: avoid;
+    }
+
+    table.styled th {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      font-weight: 600;
+      padding: 7px 8px;
+      text-align: left;
+      border: 1px solid #1e3a8a;
+    }
+
+    table.styled td {
+      padding: 7px 8px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+      color: #1e293b;
+    }
+
+    table.styled tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 7.8pt;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-crit { background: #ffe4e6; color: #be123c; border: 1px solid #fda4af; }
+    .badge-high { background: #fef3c7; color: #b45309; border: 1px solid #fcd34d; }
+    .badge-med  { background: #e0f2fe; color: #0369a1; border: 1px solid #7dd3fc; }
+
+    /* Callouts & Math Boxes */
+    .callout {
+      background: #f8fafc;
+      border-left: 4px solid #1e3a8a;
+      border-top: 1px solid #e2e8f0;
+      border-right: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      padding: 10px 14px;
+      margin: 10px 0 12px 0;
+      border-radius: 0 5px 5px 0;
+      page-break-inside: avoid;
+    }
+
+    .callout-warn {
+      background: #fff1f2;
+      border-left-color: #be123c;
+      border-color: #fecdd3;
+      border-left-width: 4px;
+    }
+
+    .math-box {
+      background: #f1f5f9;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 10px 14px;
+      margin: 8px 0 12px 0;
+      font-family: 'JetBrains Mono', ui-monospace, monospace;
+      font-size: 8.8pt;
+      color: #0f172a;
+      page-break-inside: avoid;
+    }
+
+    .figure {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin: 8px 0 10px 0;
+      background: #ffffff;
+      text-align: center;
+      page-break-inside: avoid;
+    }
+
+    .figure-caption {
+      font-size: 8.2pt;
+      color: #475569;
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .page-break {
+      page-break-before: always;
+    }
+
+    .remediation-card {
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      padding: 11px 14px;
+      margin-bottom: 12px;
+      background: #ffffff;
+      page-break-inside: avoid;
+    }
+
+    .remediation-title {
+      font-size: 10.2pt;
+      font-weight: 700;
+      color: #1e3a8a;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- COVER BLOCK -->
+  <div class="cover-block">
+    <div class="cover-kicker">ITM Skills University • School of Future Tech • LLMs, RAG &amp; Agentic AI (CO4)</div>
+    <div class="cover-title">Case Study 64: Neelgiri HR Shared Services Centre</div>
+    <div class="cover-subtitle">Vector &amp; Embedding Weaknesses: Inversion, Cross-Tenant Leakage, and Poisoned Entries — Security Risk Assessment &amp; Remediation Report</div>
+    <div class="meta-grid">
+      <div class="meta-row">
+        <div class="meta-cell">
+          <span class="meta-label">Industry</span>
+          <span class="meta-value">Human Resources Outsourcing</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">Scope</span>
+          <span class="meta-value">14 Client Tenants • 2.6M Chunks</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">Framework</span>
+          <span class="meta-value">OWASP LLM Top 10 &amp; DPDP Act</span>
+        </div>
+        <div class="meta-cell">
+          <span class="meta-label">Deliverables</span>
+          <span class="meta-value">Risk Register, Math &amp; Remediation</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXECUTIVE CONTEXT -->
+  <p>
+    Neelgiri HR Shared Services Centre operates a Retrieval-Augmented Generation (RAG) helpdesk assistant serving
+    <strong>14 client companies</strong> from a single shared vector database containing approximately
+    <strong>2.6 million indexed chunks</strong> (HR policy documents, historical grievance tickets, and payroll queries).
+    An external security assessment identified five findings (<strong>F1–F5</strong>) spanning tenant isolation failure,
+    embedding inversion risk, knowledge-base poisoning, unauthenticated administration, and orphaned vector lifecycle debt.
+  </p>
+
+  <div class="kpi-strip">
+    <div class="kpi-box">
+      <div class="kpi-label">Client Tenants</div>
+      <div class="kpi-val">14</div>
+      <div class="kpi-sub">Shared single collection</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">Index Volume</div>
+      <div class="kpi-val">2.6M</div>
+      <div class="kpi-sub">~185,714 chunks / tenant</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">F1 Exposure</div>
+      <div class="kpi-val">~984</div>
+      <div class="kpi-sub">Foreign chunks leaked</div>
+    </div>
+    <div class="kpi-box">
+      <div class="kpi-label">F3 Poison Rate</div>
+      <div class="kpi-val">82%</div>
+      <div class="kpi-sub">41 / 50 top-1 hits</div>
+    </div>
+  </div>
+
+  <!-- DELIVERABLE 1 -->
+  <h2>1. Risk Register with OWASP Mapping and Scores (Task 84.1)</h2>
+  <p>
+    Each assessment finding (F1–F5) is mapped to the relevant <strong>OWASP Top 10 for LLM Applications</strong> categories
+    (<em>Vector and Embedding Weaknesses</em>, <em>Data and Model Poisoning</em>, and <em>Sensitive Information Disclosure</em>)
+    and scored on a 1–5 Likelihood and 1–5 Impact scale (maximum Risk Score = 25).
+  </p>
+
+  <div class="callout">
+    <strong>Risk Rating Scale Applied Consistently:</strong>
+    <code>20–25</code> = <strong>Critical</strong> &nbsp;|&nbsp;
+    <code>15–19</code> = <strong>High</strong> &nbsp;|&nbsp;
+    <code>8–14</code> = <strong>Medium</strong> &nbsp;|&nbsp;
+    <code>1–7</code> = <strong>Low</strong>
+  </div>
+
+  <table class="styled">
+    <thead>
+      <tr>
+        <th style="width: 5%;">Rank</th>
+        <th style="width: 5%;">ID</th>
+        <th style="width: 24%;">Finding &amp; Evidence</th>
+        <th style="width: 22%;">OWASP LLM Category</th>
+        <th style="width: 4%; text-align:center;">L</th>
+        <th style="width: 4%; text-align:center;">I</th>
+        <th style="width: 6%; text-align:center;">Score</th>
+        <th style="width: 9%;">Severity</th>
+        <th style="width: 21%;">Recommended Mitigation</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>#1</strong></td>
+        <td><code>F1</code></td>
+        <td><strong>Cross-tenant retrieval:</strong> Single shared collection; tenant filter applied in app code only. <em>Evidence:</em> 3-hour faulty release affected 212 queries (~984 foreign chunks).</td>
+        <td>Vector &amp; Embedding Weaknesses; Sensitive Information Disclosure</td>
+        <td style="text-align:center;">5</td>
+        <td style="text-align:center;">5</td>
+        <td style="text-align:center;"><strong>25</strong></td>
+        <td><span class="badge badge-crit">Critical</span></td>
+        <td>Enforce mandatory <code>tenant_id</code> filtering inside the DB query or use isolated per-tenant namespaces scoped to authenticated JWT claims.</td>
+      </tr>
+      <tr>
+        <td><strong>#2</strong></td>
+        <td><code>F3</code></td>
+        <td><strong>Unverified policy uploads:</strong> Any client HR executive can push docs straight to index. <em>Evidence:</em> False "Updated Leave Policy" ranked #1 for 41/50 questions (82%).</td>
+        <td>Data &amp; Model Poisoning</td>
+        <td style="text-align:center;">4</td>
+        <td style="text-align:center;">5</td>
+        <td style="text-align:center;"><strong>20</strong></td>
+        <td><span class="badge badge-crit">Critical</span></td>
+        <td>Gate uploads behind dual-control approval, attach provenance metadata, apply <code>verified_source</code> ranking boost, and enable contradiction alerts.</td>
+      </tr>
+      <tr>
+        <td><strong>#3</strong></td>
+        <td><code>F4</code></td>
+        <td><strong>Unauthenticated DB console:</strong> Vector database admin console reachable on internal network without auth. <em>Evidence:</em> Found during internal network scan.</td>
+        <td>Vector &amp; Embedding Weaknesses</td>
+        <td style="text-align:center;">4</td>
+        <td style="text-align:center;">5</td>
+        <td style="text-align:center;"><strong>20</strong></td>
+        <td><span class="badge badge-crit">Critical</span></td>
+        <td>Enforce SSO + MFA, RBAC least privilege, VPN/IP allowlisting, TLS/at-rest encryption, and immutable admin audit logging.</td>
+      </tr>
+      <tr>
+        <td><strong>#4</strong></td>
+        <td><code>F2</code></td>
+        <td><strong>Raw grievance embedding export:</strong> Exported to analytics vendor assuming vectors aren't personal data. <em>Evidence:</em> Inversion reconstructed ~60% of short-ticket words.</td>
+        <td>Sensitive Information Disclosure; Vector &amp; Embedding Weaknesses</td>
+        <td style="text-align:center;">4</td>
+        <td style="text-align:center;">4</td>
+        <td style="text-align:center;"><strong>16</strong></td>
+        <td><span class="badge badge-high">High</span></td>
+        <td>Classify grievance embeddings as personal data under DPDP Act; halt raw exports, encrypt vectors, enforce RBAC, and bind vendors with DPAs.</td>
+      </tr>
+      <tr>
+        <td><strong>#5</strong></td>
+        <td><code>F5</code></td>
+        <td><strong>Orphaned deleted records:</strong> Embeddings remain after HR record deletion. <em>Evidence:</em> 1,840 orphan vectors discovered in index.</td>
+        <td>Vector &amp; Embedding Weaknesses</td>
+        <td style="text-align:center;">4</td>
+        <td style="text-align:center;">3</td>
+        <td style="text-align:center;"><strong>12</strong></td>
+        <td><span class="badge badge-med">Medium</span></td>
+        <td>Link chunks via stable <code>source_record_id</code>, trigger event-driven vector purge on HR deletion, and run scheduled orphan reconciliation.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- HD DIAGRAM 1: 5x5 RISK HEATMAP -->
+  <div class="figure">
+    <svg viewBox="0 0 680 230" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="5x5 Risk Heatmap Matrix">
+      <rect x="0" y="0" width="680" height="230" fill="#ffffff" />
+      <!-- Axis Labels -->
+      <text x="20" y="115" transform="rotate(-90 20 115)" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">LIKELIHOOD (1–5)</text>
+      <text x="365" y="220" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">IMPACT (1–5)</text>
+
+      <!-- Y-axis numbers -->
+      <text x="52" y="34" font-size="10" font-weight="700" fill="#334155" text-anchor="end">5</text>
+      <text x="52" y="68" font-size="10" font-weight="700" fill="#334155" text-anchor="end">4</text>
+      <text x="52" y="102" font-size="10" font-weight="700" fill="#334155" text-anchor="end">3</text>
+      <text x="52" y="136" font-size="10" font-weight="700" fill="#334155" text-anchor="end">2</text>
+      <text x="52" y="170" font-size="10" font-weight="700" fill="#334155" text-anchor="end">1</text>
+
+      <!-- X-axis numbers -->
+      <text x="118" y="198" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">1</text>
+      <text x="234" y="198" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">2</text>
+      <text x="350" y="198" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">3</text>
+      <text x="466" y="198" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">4</text>
+      <text x="582" y="198" font-size="10" font-weight="700" fill="#334155" text-anchor="middle">5</text>
+
+      <!-- Row L=5 -->
+      <rect x="64"  y="14" width="110" height="30" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/><text x="119" y="33" font-size="9" fill="#065f46" text-anchor="middle">5</text>
+      <rect x="180" y="14" width="110" height="30" rx="4" fill="#e0f2fe" stroke="#bae6fd"/><text x="235" y="33" font-size="9" fill="#0369a1" text-anchor="middle">10</text>
+      <rect x="296" y="14" width="110" height="30" rx="4" fill="#fef3c7" stroke="#fde68a"/><text x="351" y="33" font-size="9" fill="#92400e" text-anchor="middle">15</text>
+      <rect x="412" y="14" width="110" height="30" rx="4" fill="#ffe4e6" stroke="#fda4af"/><text x="467" y="33" font-size="9" fill="#9f1239" text-anchor="middle">20</text>
+      <rect x="528" y="14" width="110" height="30" rx="4" fill="#be123c" stroke="#9f1239"/><text x="583" y="33" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">F1 (25 • Critical)</text>
+
+      <!-- Row L=4 -->
+      <rect x="64"  y="48" width="110" height="30" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/><text x="119" y="67" font-size="9" fill="#065f46" text-anchor="middle">4</text>
+      <rect x="180" y="48" width="110" height="30" rx="4" fill="#e0f2fe" stroke="#bae6fd"/><text x="235" y="67" font-size="9" fill="#0369a1" text-anchor="middle">8</text>
+      <rect x="296" y="48" width="110" height="30" rx="4" fill="#0284c7" stroke="#0369a1"/><text x="351" y="67" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">F5 (12 • Medium)</text>
+      <rect x="412" y="48" width="110" height="30" rx="4" fill="#d97706" stroke="#b45309"/><text x="467" y="67" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">F2 (16 • High)</text>
+      <rect x="528" y="48" width="110" height="30" rx="4" fill="#be123c" stroke="#9f1239"/><text x="583" y="67" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">F3, F4 (20 • Crit)</text>
+
+      <!-- Row L=3 -->
+      <rect x="64"  y="82" width="110" height="30" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/><text x="119" y="101" font-size="9" fill="#065f46" text-anchor="middle">3</text>
+      <rect x="180" y="82" width="110" height="30" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/><text x="235" y="101" font-size="9" fill="#065f46" text-anchor="middle">6</text>
+      <rect x="296" y="82" width="110" height="30" rx="4" fill="#e0f2fe" stroke="#bae6fd"/><text x="351" y="101" font-size="9" fill="#0369a1" text-anchor="middle">9</text>
+      <rect x="412" y="82" width="110" height="30" rx="4" fill="#e0f2fe" stroke="#bae6fd"/><text x="467" y="101" font-size="9" fill="#0369a1" text-anchor="middle">12</text>
+      <rect x="528" y="82" width="110" height="30" rx="4" fill="#fef3c7" stroke="#fde68a"/><text x="583" y="101" font-size="9" fill="#92400e" text-anchor="middle">15</text>
+
+      <!-- Row L=2 -->
+      <rect x="64"  y="116" width="110" height="30" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/><text x="119" y="135" font-size="9" fill="#065f46" text-anchor="middle">2</text>
+      <rect x="180" y="116" width="110" height="30" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/><text x="235" y="135" font-size="9" fill="#065f46" text-anchor="middle">4</text>
+      <rect x="296" y="116" width="110" height="30" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/><text x="351" y="135" font-size="9" fill="#065f46" text-anchor="middle">6</text>
+      <rect x="412" y="116" width="110" height="30" rx="4" fill="#e0f2fe" stroke="#bae6fd"/><text x="467" y="135" font-size="9" fill="#0369a1" text-anchor="middle">8</text>
+      <rect x="528" y="116" width="110" height="30" rx="4" fill="#e0f2fe" stroke="#bae6fd"/><text x="583" y="135" font-size="9" fill="#0369a1" text-anchor="middle">10</text>
+
+      <!-- Row L=1 -->
+      <rect x="64"  y="150" width="110" height="30" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/><text x="119" y="169" font-size="9" fill="#065f46" text-anchor="middle">1</text>
+      <rect x="180" y="150" width="110" height="30" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/><text x="235" y="169" font-size="9" fill="#065f46" text-anchor="middle">2</text>
+      <rect x="296" y="150" width="110" height="30" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/><text x="351" y="169" font-size="9" fill="#065f46" text-anchor="middle">3</text>
+      <rect x="412" y="150" width="110" height="30" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/><text x="467" y="169" font-size="9" fill="#065f46" text-anchor="middle">4</text>
+      <rect x="528" y="150" width="110" height="30" rx="4" fill="#ecfdf5" stroke="#a7f3d0"/><text x="583" y="169" font-size="9" fill="#065f46" text-anchor="middle">5</text>
+    </svg>
+    <div class="figure-caption">Figure 1: 5×5 Likelihood × Impact Risk Matrix plotting all five findings (F1–F5).</div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- DELIVERABLE 2 -->
+  <h2>2. Exposure Calculations &amp; Impact Analysis (Tasks 84.2 &amp; 84.4a)</h2>
+
+  <h3>A. F1 — Cross-Tenant Exposure Calculation</h3>
+  <p>
+    During the 3-hour incident, the faulty release disabled application-side tenant filtering across the shared collection of
+    <strong>14 client companies</strong> (~<strong>2,600,000 chunks</strong>), returning <strong>5 chunks per query</strong>
+    for <strong>212 affected queries</strong>.
+  </p>
+
+  <div class="math-box">
+    1. Average chunks per tenant &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;= 2,600,000 ÷ 14 ≈ <strong>185,714 chunks</strong><br/>
+    2. Foreign-tenant share (equal split) = 13 / 14<br/>
+    &nbsp;&nbsp;&nbsp;Expected foreign chunks per query&nbsp; = 5 × (13 / 14) ≈ <strong>4.64 chunks/query</strong><br/>
+    3. Total foreign chunks exposed (212 queries) = 212 × 5 × (13 / 14) = 1,060 × (13 / 14) ≈ <strong>984.3 (~984 chunks)</strong>
+  </div>
+
+  <p>
+    <em>Scope Note:</em> The 984 figure is an analytical estimate assuming equal tenant shares and uniform retrieval across the
+    shared index; exact exposure per client must be confirmed from incident query logs.
+  </p>
+
+  <!-- HD DIAGRAM 2: SHARED VS ISOLATED ARCHITECTURE -->
+  <div class="figure">
+    <svg viewBox="0 0 680 185" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Shared Collection vs Isolated Namespace Architecture">
+      <rect x="0" y="0" width="680" height="185" fill="#ffffff"/>
+      <!-- Left Box: Vulnerable -->
+      <rect x="10" y="10" width="315" height="165" rx="8" fill="#fff1f2" stroke="#fda4af" stroke-width="1.5"/>
+      <text x="167" y="30" font-size="10.5" font-weight="800" fill="#be123c" text-anchor="middle">VULNERABLE: Application-Only Filtering (F1)</text>
+      <rect x="30" y="45" width="110" height="32" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="85" y="65" font-size="9" font-weight="600" fill="#0f172a" text-anchor="middle">Tenant T1 Query</text>
+      <line x1="140" y1="61" x2="178" y2="61" stroke="#be123c" stroke-width="2" marker-end="url(#arrow-red)"/>
+      <rect x="182" y="42" width="125" height="40" rx="5" fill="#ffe4e6" stroke="#f43f5e"/>
+      <text x="244" y="59" font-size="8.5" font-weight="700" fill="#9f1239" text-anchor="middle">Shared 2.6M Index</text>
+      <text x="244" y="72" font-size="8" fill="#be123c" text-anchor="middle">(No DB Filter)</text>
+      <rect x="30" y="98" width="277" height="62" rx="5" fill="#ffffff" stroke="#fda4af"/>
+      <text x="168" y="117" font-size="8.8" font-weight="700" fill="#be123c" text-anchor="middle">Result: 5 Chunks Returned (~4.64 Foreign)</text>
+      <text x="168" y="133" font-size="8.2" fill="#475569" text-anchor="middle">App bug bypasses post-filter → T4, T7, T13</text>
+      <text x="168" y="147" font-size="8.2" fill="#475569" text-anchor="middle">grievance &amp; payroll chunks exposed (~984 total)</text>
+
+      <!-- Right Box: Remediated -->
+      <rect x="355" y="10" width="315" height="165" rx="8" fill="#ecfdf5" stroke="#6ee7b7" stroke-width="1.5"/>
+      <text x="512" y="30" font-size="10.5" font-weight="800" fill="#047857" text-anchor="middle">REMEDIATED: DB-Layer / Namespace Isolation</text>
+      <rect x="375" y="45" width="110" height="32" rx="5" fill="#ffffff" stroke="#cbd5e1"/>
+      <text x="430" y="65" font-size="9" font-weight="600" fill="#0f172a" text-anchor="middle">JWT Tenant T1</text>
+      <line x1="485" y1="61" x2="523" y2="61" stroke="#059669" stroke-width="2"/>
+      <rect x="527" y="42" width="125" height="40" rx="5" fill="#d1fae5" stroke="#10b981"/>
+      <text x="589" y="59" font-size="8.5" font-weight="700" fill="#065f46" text-anchor="middle">Namespace: T1</text>
+      <text x="589" y="72" font-size="8" fill="#047857" text-anchor="middle">WHERE tenant='T1'</text>
+      <rect x="375" y="98" width="277" height="62" rx="5" fill="#ffffff" stroke="#6ee7b7"/>
+      <text x="513" y="117" font-size="8.8" font-weight="700" fill="#047857" text-anchor="middle">Result: 0 Foreign Chunks Possible</text>
+      <text x="513" y="133" font-size="8.2" fill="#475569" text-anchor="middle">Data-layer isolation guarantees boundary even</text>
+      <text x="513" y="147" font-size="8.2" fill="#475569" text-anchor="middle">if application code has a regression.</text>
+    </svg>
+    <div class="figure-caption">Figure 2: Why tenant isolation must be enforced in the vector database query or separate namespaces rather than application code.</div>
+  </div>
+
+  <div class="callout callout-warn">
+    <strong>Why Application-Only Filtering Fails &amp; DPDP Act Notification Duties:</strong>
+    Application-layer post-filtering is brittle—any faulty deployment, unhandled exception, or bypassed code path exposes
+    the entire 2.6M-chunk index, causing severe confidentiality loss across HR grievance tickets and payroll queries.
+    Under India’s <strong>Digital Personal Data Protection (DPDP) Act, 2023</strong>, Neelgiri HR (as a Data Processor)
+    must immediately notify the affected client companies (Data Fiduciaries), who in turn bear statutory obligations to
+    report the personal data breach to the <strong>Data Protection Board of India</strong> and notify impacted employees
+    (Data Principals).
+  </div>
+
+  <h3>B. F3 — Knowledge-Base Poisoning Exposure</h3>
+  <p>
+    An unverified test upload titled <em>"Updated Leave Policy"</em> containing a false rule was retrieved in rank #1
+    for <strong>41 out of 50</strong> leave-related test queries.
+  </p>
+
+  <div class="math-box">
+    Attack Success Rate (ASR) = (41 ÷ 50) × 100 = <strong>82.0%</strong>
+  </div>
+
+  <p>
+    <strong>Integrity &amp; Business Impact:</strong> An 82% top-1 hijacking rate proves that the RAG index lacks source
+    trust boundaries. An attacker or careless HR executive can override authoritative HR policies, causing employees
+    across tenants to receive fabricated leave, payroll, or compliance guidance.
+  </p>
+
+  <!-- HD DIAGRAM 3: EXPOSURE TELEMETRY BAR CHART -->
+  <div class="figure">
+    <svg viewBox="0 0 680 115" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Exposure Telemetry Chart">
+      <rect x="0" y="0" width="680" height="115" fill="#ffffff"/>
+      <text x="16" y="26" font-size="9.5" font-weight="700" fill="#1e293b">F3 — Poisoned Policy Top-1 Retrieval (41 / 50 queries)</text>
+      <rect x="16" y="34" width="560" height="16" rx="4" fill="#e2e8f0"/>
+      <rect x="16" y="34" width="459" height="16" rx="4" fill="#be123c"/>
+      <text x="588" y="46" font-size="10" font-weight="800" fill="#be123c">82.0%</text>
+
+      <text x="16" y="76" font-size="9.5" font-weight="700" fill="#1e293b">F2 — Grievance Vector Word Reconstruction via Inversion</text>
+      <rect x="16" y="84" width="560" height="16" rx="4" fill="#e2e8f0"/>
+      <rect x="16" y="84" width="336" height="16" rx="4" fill="#d97706"/>
+      <text x="588" y="96" font-size="10" font-weight="800" fill="#b45309">60.0%</text>
+    </svg>
+    <div class="figure-caption">Figure 3: Quantified knowledge-base poisoning success rate (F3) and embedding inversion recovery rate (F2).</div>
+  </div>
+
+  <div class="page-break"></div>
+
+  <!-- DELIVERABLE 3 -->
+  <h2>3. Technical Remediation Plan &amp; Workflows (Tasks 84.3, 84.4, 84.5)</h2>
+
+  <div class="remediation-card">
+    <div class="remediation-title">F1 — Database-Level Tenant Isolation</div>
+    <ul>
+      <li><strong>Data-Layer Enforcement:</strong> Migrate to isolated per-tenant namespaces/collections or enforce mandatory <code>tenant_id</code> metadata filtering directly inside every vector DB query.</li>
+      <li><strong>Authenticated Scoping:</strong> Derive <code>tenant_id</code> exclusively from verified server-side JWT/session claims—never from client request payloads.</li>
+      <li><strong>Automated Verification:</strong> Add CI/CD integration tests executing cross-tenant queries and asserting zero foreign-tenant chunks are returned.</li>
+    </ul>
+  </div>
+
+  <div class="remediation-card">
+    <div class="remediation-title">F2 — Embedding Privacy &amp; Inversion Controls (Task 84.3)</div>
+    <p>
+      <strong>Why Embeddings Are Personal Data:</strong> Because the inversion test reconstructed <strong>~60% of words</strong>
+      from short grievance ticket vectors, those embeddings are demonstrably reversible and linkable to identifiable employees.
+      Under the DPDP Act, they must be governed as <strong>Personal Data</strong>, not anonymous telemetry.
+    </p>
+    <ul>
+      <li><strong>Controls:</strong> Halt raw vector exports to external analytics vendors (share only aggregated metrics); enforce TLS 1.3 in transit and AES-256 at rest; apply strict RBAC, vendor DPAs, data minimisation, and retention limits.</li>
+      <li><strong>Access Governance:</strong> Maintain an explicit access register documenting authorized roles, business purpose, and audit trails for every embedding store.</li>
+    </ul>
+  </div>
+
+  <div class="remediation-card">
+    <div class="remediation-title">F3 — Secure Document-Upload Workflow &amp; Retest Criterion (Task 84.4)</div>
+    <ul>
+      <li><strong>Approval Gate &amp; Provenance:</strong> Route uploads to a non-searchable staging queue requiring dual-control approval. Store provenance metadata: <code>uploader</code>, <code>source</code>, <code>owner</code>, <code>version</code>, <code>approval_status</code>, and <code>upload_date</code>.</li>
+      <li><strong>Verified-Source Ranking &amp; Contradiction Alerts:</strong> Apply a <code>verified_source</code> ranking boost so approved policies outrank drafts, and alert reviewers when semantic similarity detects contradictions with existing policies.</li>
+      <li><strong>Retest Criterion:</strong> Re-run the 50-question leave benchmark after deploying controls; the malicious/unverified test policy must achieve <strong>0 / 50 (0%) top-1 retrievals</strong> against the approved policy.</li>
+    </ul>
+  </div>
+
+  <!-- HD DIAGRAM 4: F3 UPLOAD WORKFLOW -->
+  <div class="figure">
+    <svg viewBox="0 0 680 110" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F3 Secure Upload Workflow">
+      <rect x="0" y="0" width="680" height="110" fill="#ffffff"/>
+      <rect x="10"  y="22" width="116" height="62" rx="6" fill="#eff6ff" stroke="#93c5fd"/><text x="68"  y="46" font-size="9" font-weight="800" fill="#1e3a8a" text-anchor="middle">1. Submission</text><text x="68"  y="62" font-size="7.8" fill="#475569" text-anchor="middle">Staging Queue +</text><text x="68"  y="73" font-size="7.8" fill="#475569" text-anchor="middle">Tenant Metadata</text>
+      <line x1="126" y1="53" x2="144" y2="53" stroke="#1e3a8a" stroke-width="1.8"/>
+      <rect x="146" y="22" width="116" height="62" rx="6" fill="#eff6ff" stroke="#93c5fd"/><text x="204" y="46" font-size="9" font-weight="800" fill="#1e3a8a" text-anchor="middle">2. Validation</text><text x="204" y="62" font-size="7.8" fill="#475569" text-anchor="middle">Malware Scan &amp;</text><text x="204" y="73" font-size="7.8" fill="#475569" text-anchor="middle">Contradiction Alert</text>
+      <line x1="262" y1="53" x2="280" y2="53" stroke="#1e3a8a" stroke-width="1.8"/>
+      <rect x="282" y="22" width="116" height="62" rx="6" fill="#fef3c7" stroke="#fcd34d"/><text x="340" y="46" font-size="9" font-weight="800" fill="#92400e" text-anchor="middle">3. Review Gate</text><text x="340" y="62" font-size="7.8" fill="#475569" text-anchor="middle">Policy Owner</text><text x="340" y="73" font-size="7.8" fill="#475569" text-anchor="middle">Approval Sign-off</text>
+      <line x1="398" y1="53" x2="416" y2="53" stroke="#1e3a8a" stroke-width="1.8"/>
+      <rect x="418" y="22" width="116" height="62" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/><text x="476" y="46" font-size="9" font-weight="800" fill="#065f46" text-anchor="middle">4. Indexing</text><text x="476" y="62" font-size="7.8" fill="#475569" text-anchor="middle">verified_source</text><text x="476" y="73" font-size="7.8" fill="#475569" text-anchor="middle">Flag + Provenance</text>
+      <line x1="534" y1="53" x2="552" y2="53" stroke="#1e3a8a" stroke-width="1.8"/>
+      <rect x="554" y="22" width="116" height="62" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="612" y="46" font-size="9" font-weight="800" fill="#0f172a" text-anchor="middle">5. Monitoring</text><text x="612" y="62" font-size="7.8" fill="#475569" text-anchor="middle">Drift Alerts &amp;</text><text x="612" y="73" font-size="7.8" fill="#475569" text-anchor="middle">0/50 Retest Check</text>
+    </svg>
+    <div class="figure-caption">Figure 4: Secure document-upload workflow preventing unverified policy poisoning (F3).</div>
+  </div>
+
+  <div class="remediation-card">
+    <div class="remediation-title">F4 — Vector Database Admin Console Hardening (Task 84.5b)</div>
+    <ul>
+      <li><strong>Minimum Access Controls:</strong> (1) Mandatory SSO + MFA authentication (disable unauthenticated access); (2) RBAC with least-privilege separation; (3) Network isolation via VPN/bastion and strict IP allowlists; (4) Encryption in transit (TLS 1.3) and at rest; (5) Centralized audit logging and regular log review.</li>
+    </ul>
+  </div>
+
+  <div class="remediation-card">
+    <div class="remediation-title">F5 — Deletion Lifecycle &amp; Orphan-Detection Process (Task 84.5a)</div>
+    <ul>
+      <li><strong>Event-Driven Purge:</strong> Tag every vector with a stable <code>source_record_id</code>. HR record deletion emits a signed event triggering immediate vector lookup, deletion, and audit log confirmation.</li>
+      <li><strong>Scheduled Orphan Audit:</strong> Run a nightly/weekly reconciliation job comparing indexed <code>source_record_id</code> values against active HR records to detect and purge orphan vectors (clearing the 1,840 backlog) with post-purge verification.</li>
+    </ul>
+  </div>
+
+  <!-- HD DIAGRAM 5: F5 DELETION WORKFLOW -->
+  <div class="figure">
+    <svg viewBox="0 0 680 135" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="F5 Deletion and Orphan Detection Workflow">
+      <rect x="0" y="0" width="680" height="135" fill="#ffffff"/>
+      <rect x="10"  y="14" width="116" height="54" rx="6" fill="#fff1f2" stroke="#fda4af"/><text x="68"  y="36" font-size="8.8" font-weight="800" fill="#9f1239" text-anchor="middle">1. HR Deletion</text><text x="68"  y="51" font-size="7.6" fill="#475569" text-anchor="middle">Employee Record</text><text x="68"  y="61" font-size="7.6" fill="#475569" text-anchor="middle">Removed in HRIS</text>
+      <line x1="126" y1="41" x2="144" y2="41" stroke="#0f172a" stroke-width="1.6"/>
+      <rect x="146" y="14" width="116" height="54" rx="6" fill="#eff6ff" stroke="#93c5fd"/><text x="204" y="36" font-size="8.8" font-weight="800" fill="#1e3a8a" text-anchor="middle">2. Event Bus</text><text x="204" y="51" font-size="7.6" fill="#475569" text-anchor="middle">Signed Event w/</text><text x="204" y="61" font-size="7.6" fill="#475569" text-anchor="middle">source_record_id</text>
+      <line x1="262" y1="41" x2="280" y2="41" stroke="#0f172a" stroke-width="1.6"/>
+      <rect x="282" y="14" width="116" height="54" rx="6" fill="#eff6ff" stroke="#93c5fd"/><text x="340" y="36" font-size="8.8" font-weight="800" fill="#1e3a8a" text-anchor="middle">3. Vector Lookup</text><text x="340" y="51" font-size="7.6" fill="#475569" text-anchor="middle">Query Matching</text><text x="340" y="61" font-size="7.6" fill="#475569" text-anchor="middle">Chunks &amp; Vectors</text>
+      <line x1="398" y1="41" x2="416" y2="41" stroke="#0f172a" stroke-width="1.6"/>
+      <rect x="418" y="14" width="116" height="54" rx="6" fill="#ecfdf5" stroke="#6ee7b7"/><text x="476" y="36" font-size="8.8" font-weight="800" fill="#065f46" text-anchor="middle">4. Hard Purge</text><text x="476" y="51" font-size="7.6" fill="#475569" text-anchor="middle">Delete Embeddings</text><text x="476" y="61" font-size="7.6" fill="#475569" text-anchor="middle">From Index</text>
+      <line x1="534" y1="41" x2="552" y2="41" stroke="#0f172a" stroke-width="1.6"/>
+      <rect x="554" y="14" width="116" height="54" rx="6" fill="#f1f5f9" stroke="#94a3b8"/><text x="612" y="36" font-size="8.8" font-weight="800" fill="#0f172a" text-anchor="middle">5. Audit Confirm</text><text x="612" y="51" font-size="7.6" fill="#475569" text-anchor="middle">Log Outcome &amp;</text><text x="612" y="61" font-size="7.6" fill="#475569" text-anchor="middle">Verify Zero Hits</text>
+
+      <!-- Scheduled Orphan Reconciliation Bar -->
+      <rect x="10" y="84" width="660" height="38" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="4 3"/>
+      <text x="340" y="101" font-size="8.8" font-weight="700" fill="#1e3a8a" text-anchor="middle">Scheduled Orphan-Detection Reconciliation (Daily / Weekly)</text>
+      <text x="340" y="114" font-size="8" fill="#475569" text-anchor="middle">Diffs Vector DB source_record_id list against HRIS active records → purges orphans (e.g., 1,840 backlog) → logs verification</text>
+    </svg>
+    <div class="figure-caption">Figure 5: Event-driven vector deletion lifecycle and scheduled orphan-detection reconciliation (F5).</div>
+  </div>
+
+</body>
+</html>
